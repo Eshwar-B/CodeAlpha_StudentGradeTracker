@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha Student Grade Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+    <div class="container header-inner">
+        <div class="brand">📊 CodeAlpha Grades</div>
+        <nav class="nav-links">
+            <a href="#dashboard" class="nav-link active" data-nav="dashboard">Dashboard</a>
+            <a href="#students" class="nav-link" data-nav="students">Students</a>
+            <a href="#summary" class="nav-link" data-nav="summary">Class Summary</a>
+        </nav>
+        <div class="status-chip" id="statusChip">Loading&hellip;</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="page active">
+        <h1>Grade Tracker Dashboard</h1>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="statStudents">-</div>
+                <div class="stat-label">Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statGrades">-</div>
+                <div class="stat-label">Total Grades</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statClassAvg">-</div>
+                <div class="stat-label">Class Average</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statHighest">-</div>
+                <div class="stat-label">Highest Grade</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statLowest">-</div>
+                <div class="stat-label">Lowest Grade</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statNoGrades">-</div>
+                <div class="stat-label">No Grades Yet</div>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Quick Actions</h2>
+            <div class="quick-actions">
+                <button class="btn btn-primary" onclick="goto('students')">Add / Manage Students</button>
+                <button class="btn btn-primary" onclick="goto('summary')">View Class Summary</button>
+            </div>
+        </div>
+        <div class="alert alert-info">
+            Enter student names and grades (0&ndash;100). The system calculates individual and class
+            averages, identifies top and bottom performers, and persists all data to disk.
+        </div>
+    </section>
+
+    <!-- Students -->
+    <section id="students" class="page">
+        <h1>Students</h1>
+        <div class="card">
+            <h2>Register a Student</h2>
+            <form id="addStudentForm" novalidate>
+                <div class="form-row">
+                    <label>Student Name <span class="req">*</span></label>
+                    <input type="text" id="newStudentName" placeholder="e.g. Alice Smith" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Student</button>
+            </form>
+            <div id="addStudentResult" class="result-box" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+            <h2>Student List</h2>
+            <table id="studentsTable">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Grades</th>
+                    <th>Average</th>
+                    <th>Highest</th>
+                    <th>Lowest</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="studentsTableBody"></tbody>
+            </table>
+            <div id="studentsEmpty" class="empty-state" style="display:none;">
+                <p>No students registered yet.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Summary -->
+    <section id="summary" class="page">
+        <h1>Class Summary</h1>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="sumClassAvg">-</div>
+                <div class="stat-label">Class Average</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sumHighest">-</div>
+                <div class="stat-label">Highest Grade</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sumLowest">-</div>
+                <div class="stat-label">Lowest Grade</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sumTopStudent">-</div>
+                <div class="stat-label">Top Student</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sumBottomStudent">-</div>
+                <div class="stat-label">Lowest Student</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sumNoGrades">-</div>
+                <div class="stat-label">Students w/o Grades</div>
+            </div>
+        </div>
+        <div class="card">
+            <h2>Manage Grades</h2>
+            <form id="gradeForm" novalidate>
+                <div class="form-row">
+                    <label>Student ID <span class="req">*</span></label>
+                    <input type="text" id="gStudentId" placeholder="e.g. 1" required>
+                </div>
+                <div class="form-row">
+                    <label>Action <span class="req">*</span></label>
+                    <select id="gAction">
+                        <option value="add">Add Grade</option>
+                        <option value="edit">Edit Grade (by index)</option>
+                        <option value="remove">Remove Grade (by index)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label>Grade (0&ndash;100) <span class="req">*</span></label>
+                    <input type="number" id="gGrade" min="0" max="100" step="0.01" placeholder="e.g. 85.5" required>
+                </div>
+                <div class="form-row">
+                    <label>Grade Index (0-based)</label>
+                    <input type="number" id="gIndex" min="0" placeholder="0" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Apply</button>
+            </form>
+            <div id="gradeResult" class="result-box" style="display:none;"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="app-footer">
+    <div class="container">
+        <p>&copy; 2026 CodeAlpha Java Internship &mdash; Student Grade Tracker. Grades persist to data/students.json.</p>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
